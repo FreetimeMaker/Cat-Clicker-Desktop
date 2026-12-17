@@ -1,0 +1,47 @@
+name: Desktop packages
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win
+            files: dist/*.exe
+          - os: ubuntu-24.04
+            target: linux
+            files: |
+              dist/*.deb
+              dist/*.rpm
+          - os: ubuntu-24.04
+            target: snap
+            files: dist/*.snap
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm
+      - if: matrix.target == 'snap'
+        run: sudo snap install snapcraft --classic
+      - run: npm run dist:${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cat-clicker-${{ matrix.target }}-x64
+          path: ${{ matrix.files }}
+          if-no-files-found: error

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Cat Clicker</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="renderer.js"></script>
+</head>
+<body>
+  <header><div><p class="eyebrow">OFFLINE DESKTOP EDITION</p><h1>Cat Clicker</h1></div><button id="mute" type="button" aria-pressed="false" disabled>Mute</button></header>
+  <main>
+    <section class="panel play" aria-label="Game">
+      <div class="balance"><strong id="cats">0</strong><span>Cats</span></div>
+      <p id="rates">1 per click · 0 per second</p>
+      <button id="cat" type="button" aria-label="Click the cat" disabled><img id="photo" alt=""></button>
+      <p id="collection">Loading collection…</p>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="panel shop" aria-labelledby="shop-title">
+      <h2 id="shop-title">Shop</h2>
+      <div id="items"></div>
+      <details><summary id="achievement-summary">Achievements</summary><ul id="achievements"></ul></details>
+    </section>
+  </main>
+</body>
+</html>

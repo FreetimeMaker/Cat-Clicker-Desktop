@@ -1,0 +1,30 @@
+{
+  "name": "cat-clicker-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "productName": "Cat Clicker",
+  "description": "Offline desktop edition of Cat Clicker",
+  "author": "FreetimeMaker",
+  "homepage": "https://github.com/FreetimeMaker/Cat-Clicker-Desktop",
+  "license": "GPL-3.0-only",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test game.test.mjs",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:linux": "electron-builder --linux deb rpm --x64 --publish never",
+    "dist:snap": "electron-builder --linux snap --x64 --publish never"
+  },
+  "allowScripts": { "electron": true },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "me.free-time.catclicker",
+    "icon": "assets/icon.png",
+    "files": ["main.cjs", "preload.cjs", "game.mjs", "renderer.js", "index.html", "style.css", "assets/icon.png", "assets/images/cat*", "assets/sounds/*.mp3", "LICENSE"],
+    "win": { "target": "nsis" },
+    "linux": { "target": ["deb", "rpm", "snap"], "category": "Game", "maintainer": "FreetimeMaker <contact@free-time.me>" }
+  }
+}

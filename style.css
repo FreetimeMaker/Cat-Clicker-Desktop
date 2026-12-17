@@ -1,0 +1,30 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; color: #faf6ff; background: #181426; }
+* { box-sizing: border-box; }
+body { max-width: 1250px; margin: auto; padding: clamp(14px, 3vw, 34px); }
+header, .item { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+header { margin-bottom: 22px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { margin-bottom: 12px; }
+.eyebrow { color: #e4bafa; font-size: .75rem; letter-spacing: .16em; font-weight: 700; }
+main { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
+.panel { background: #261f35; border: 1px solid #493c5d; border-radius: 20px; padding: clamp(14px, 2.4vw, 25px); min-width: 0; }
+.play { text-align: center; }
+.balance { display: flex; align-items: baseline; justify-content: center; gap: .5rem; }
+.balance strong { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.balance span, #rates, #collection, small { color: #d9cbe6; }
+#cat { width: 100%; padding: 0; display: block; margin: 16px auto 10px; overflow: hidden; background: #151020; border: 2px solid #aa7fca; }
+#cat img { display: block; width: 100%; height: clamp(180px, 45vh, 440px); object-fit: contain; }
+#cat:active:not(:disabled) { transform: scale(.98); }
+button { border: 1px solid transparent; border-radius: 12px; padding: .55rem .8rem; font: inherit; font-weight: 700; color: #241630; background: #e4bafa; cursor: pointer; }
+button:hover:not(:disabled) { filter: brightness(1.1); }
+button:disabled { color: #dbd1e1; background: #453951; cursor: default; }
+button:focus-visible, summary:focus-visible { outline: 2px solid #ffe18a; outline-offset: 3px; }
+.item { padding-block: .65rem; border-bottom: 1px solid #493c5d; }
+.item button { flex: none; }
+small { display: block; margin-top: .2rem; }
+summary { cursor: pointer; font-weight: 700; margin-top: 16px; }
+ul { padding-left: 1.3rem; }
+li + li { margin-top: .4rem; }
+#status:not(:empty) { margin-top: 12px; color: #ffe18a; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } }
