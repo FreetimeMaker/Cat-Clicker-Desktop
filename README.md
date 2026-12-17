@@ -1,2 +1,3 @@
-# freetimemaker-cat
-The Cat Clicker Web Game for Snap Store.
+# Cat-Clicker-App
+
+The Cat Clicker Web Game for Linux and Windows.
